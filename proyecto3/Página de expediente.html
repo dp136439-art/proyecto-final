@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Archivo Clínico | Phoenix</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"><span>Hospital Corazón de María</span></div>
+        <ul class="menu">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="P%C3%A1gina%20de%20expediente.html">Servicios</a></li>
+    <li><a href="P%C3%A1gina%20de%20m%C3%A9dicos.html">Doctores</a></li>
+    <li><a href="P%C3%A1gina%20de%20especialidades.html">Archivo Clínico</a></li>
+</ul>
+    </nav>
+
+    <section class="container" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 30px;">
+        
+        <div class="card" style="width: 400px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); padding: 25px; background: white;">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div style="font-size: 40px;">📝</div>
+                <h3 style="color: #3b164d; margin: 10px 0; font-family: 'Dancing Script', cursive;">Pre-Registro de Citas</h3>
+                <p style="color: #666; font-size: 0.9em;">Método POST: Inicia tu proceso de atención.</p>
+            </div>
+            
+            <form id="appointmentForm">
+                <input type="text" id="nombre" placeholder="Escribe tu nombre" required style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px;">
+                
+                <select id="especialidad" style="width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px;">
+                    <option value="Cardiología">Cardiología</option>
+                    <option value="Medicina General">Medicina General</option>
+                </select>
+
+                <button type="submit" class="btn-submit" style="width: 100%; background: #3b164d; color: white; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
+                    REALIZAR PRE-REGISTRO
+                </button>
+            </form>
+        </div>
+
+        <div class="card" style="width: 400px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); padding: 25px; background: white;">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div style="font-size: 40px;">🔍</div>
+                <h3 style="color: #3b164d; margin: 10px 0;">Consultar Cita</h3>
+                <p style="color: #666; font-size: 0.9em;">Método GET: Ingresa tu folio de registro.</p>
+            </div>
+            
+            <input type="text" id="folioBusqueda" placeholder="Ej: PRE-1234" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px;">
+            <button onclick="buscarCita()" style="width: 100%; padding: 12px; background: #2c3e50; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
+                BUSCAR EXPEDIENTE
+            </button>
+            
+            <div id="resultadoConsulta" style="margin-top:15px; font-weight:bold; color: #3b164d; text-align: center;"></div>
+        </div>
+    </section>
+
+    <section class="container" style="margin-top:20px;">
+        <div class="card">
+            <h2 style="font-family: 'Dancing Script', cursive; text-align: center;">Información del Expediente</h2>
+            <table style="width:100%; border-collapse: collapse; margin-top: 20px; border: 1px solid #ddd;">
+                <thead style="background-color: #3b164d; color: white;">
+                    <tr>
+                        <th style="padding: 15px; text-align: left; border: 1px solid #ddd;">Campo</th>
+                        <th style="padding: 15px; text-align: left; border: 1px solid #ddd;">Dato Registrado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;"><strong>Nombre del Paciente</strong></td>
+                        <td id="tabla-nombre" style="padding: 12px; border: 1px solid #ddd; color: #3b164d; font-weight: bold;">Esperando búsqueda...</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px; border: 1px solid #ddd;"><strong>Estatus de Cita</strong></td>
+                        <td id="tabla-estatus" style="padding: 12px; border: 1px solid #ddd; color: #2ecc71; font-weight: bold;">---</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="card" style="max-width: 800px; margin: auto; margin-top: 20px;">
+            <h2 style="color: #3b164d; text-align: center; font-family: 'Dancing Script', cursive;">Archivo Clínico Histórico</h2>
+            <p style="text-align: center;">Ingrese el ID para visualizar el historial permanente.</p>
+            
+            <div style="display: flex; gap: 10px; margin: 20px 0;">
+                <input type="text" id="idPaciente" placeholder="Ej: PH-2026-X89" style="flex: 1; padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                <button onclick="consultarArchivo()" class="btn-submit" style="width: auto; padding: 0 20px; background: #3b164d; color: white; border: none; border-radius: 5px; cursor: pointer;">Consultar</button>
+            </div>
+
+            <hr>
+
+            <div id="datosPaciente" style="margin-top: 20px; border: 1px solid #eee; border-radius: 10px; padding: 15px;">
+                <h3>Datos Generales del Archivo</h3>
+                <table style="width:100%; border-collapse: collapse; margin-top: 10px;">
+                    <tbody>
+                        <tr>
+                            <td style="padding: 10px; border-bottom: 1px solid #eee;"><strong>Nombre:</strong></td>
+                            <td id="arc-nombre" style="padding: 10px; border-bottom: 1px solid #eee;">---</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border-bottom: 1px solid #eee;"><strong>Edad:</strong></td>
+                            <td id="tabla-edad" style="padding: 10px; border-bottom: 1px solid #eee;">---</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border-bottom: 1px solid #eee;"><strong>Tipo de Sangre:</strong></td>
+                            <td id="tabla-sangre" style="padding: 10px; border-bottom: 1px solid #eee;">---</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px; border-bottom: 1px solid #eee;"><strong>Alergias:</strong></td>
+                            <td id="tabla-alergias" style="padding: 10px; border-bottom: 1px solid #eee;">---</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h3 style="margin-top: 25px;">Historial de Atenciones</h3>
+                <ul id="lista-atenciones" style="list-style: none; padding: 0;">
+                    <li style="padding: 10px; border-bottom: 1px solid #f9f9f9; color: #999;">Esperando ingreso de ID...</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros Médicos | Hospital Corazón de María</title>
+    <link rel="stylesheet" href="style.css"> </head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo"><span>Hospital Corazón de María</span></div>
+        <ul class="menu">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="P%C3%A1gina%20de%20expediente.html">Servicios</a></li>
+    <li><a href="P%C3%A1gina%20de%20m%C3%A9dicos.html">Doctores</a></li>
+    <li><a href="P%C3%A1gina%20de%20especialidades.html">Archivo Clínico</a></li>
+</ul>
+    </nav>
+
+
+    <header class="hero" style="padding: 40px 20px;">
+        <h1>Nuestro Cuerpo Médico</h1>
+        <p>Especialistas comprometidos con tu bienestar y salud.</p>
+    </header>
+
+    <section class="container">
+        <div class="about-grid">
+            
+<article class="card">
+    <div style="text-align: center;">
+        <img src="img/doctor2.jfif" alt="Dr. Alejandro Magno" style="border-radius: 50%; width: 180px; height: 180px; object-fit: cover; border: 4px solid var(--principal);">
+    </div>
+    <h3>Dr. Alejandro Magno</h3>
+    <p><strong>Especialidad:</strong> Neurocirugía</p>
+    <p><strong>Historial:</strong> Egresado de la UNAM con especialidad en el extranjero. Más de 15 años realizando cirugías de alta complejidad.</p>
+   <button class="card-button" onclick="verHorario('Dr. Alejandro Magno', 'Lunes a Viernes de 08:00 a 14:00')">Ver Horarios</button>
+</article>
+
+<article class="card">
+    <div style="text-align: center;">
+        <img src="img/doctora.jfif" alt="Dra. Elena Vargas" style="border-radius: 50%; width: 180px; height: 180px; object-fit: cover; border: 4px solid var(--principal);">
+    </div>
+    <h3>Dra. Elena Vargas</h3>
+    <p><strong>Especialidad:</strong> Pediatría Integral</p>
+    <p><strong>Historial:</strong> Especialista en desarrollo infantil y nutrición neonatal. Certificada por el Consejo Mexicano de Pediatría.</p>
+    <button class="card-button" onclick="verHorario('Dra. Elena Vargas', 'Lunes a Jueves de 09:00 a 17:00')">Ver Horarios</button>
+</article>
+
+<article class="card">
+    <div style="text-align: center;">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400" alt="Dr. Ricardo Solís" style="border-radius: 50%; width: 180px; height: 180px; object-fit: cover; border: 4px solid var(--principal);">
+    </div>
+    <h3>Dr. Ricardo Solís</h3>
+    <p><strong>Especialidad:</strong> Cardiología Intervencionista</p>
+    <p><strong>Historial:</strong> Experto en salud cardiovascular y prevención de infartos. Pionero en cirugías de mínima invasión.</p>
+    <button class="card-button" onclick="verHorario('Dr. Ricardo Solís', 'Lunes, Miércoles y Viernes de 10:00 a 18:00')">Ver Horarios</button>
+</article>
+
+<article class="card">
+    <div style="text-align: center;">
+        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400" alt="Dra. Claudia Rivas" style="border-radius: 50%; width: 180px; height: 180px; object-fit: cover; border: 4px solid var(--principal);">
+    </div>
+    <h3>Dra. Claudia Rivas</h3>
+    <p><strong>Especialidad:</strong> Ginecología y Obstetricia</p>
+    <p><strong>Historial:</strong> Dedicada al cuidado integral de la mujer y control de embarazos de alto riesgo con calidez humana.</p>
+   <button class="card-button" onclick="verHorario('Dra. Claudia Rivas', 'Martes y Jueves de 08:00 a 20:00')">Ver Horarios</button>
+</article>
+
+<article class="card">
+    <div style="text-align: center;">
+        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400" alt="Dr. Samuel Torres" style="border-radius: 50%; width: 180px; height: 180px; object-fit: cover; border: 4px solid var(--principal);">
+    </div>
+    <h3>Dr. Samuel Torres</h3>
+    <p><strong>Especialidad:</strong> Traumatología y Ortopedia</p>
+    <p><strong>Historial:</strong> Especialista en medicina deportiva y rehabilitación ósea. Certificado en cirugía de columna.</p>
+    <button class="card-button" onclick="verHorario('Dr. Samuel Torres', 'Sábados de 08:00 a 15:00')">Ver Horarios</button>
+</article>
+
+<article class="card">
+    <div style="text-align: center;">
+        <img src="img/enfermeria-donde-trabaja-1200x628.jpg" alt="Equipo de Enfermería" style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px; border: 4px solid var(--principal); margin-bottom: 10px;">
+    </div>
+    <h3>Equipo de Enfermería</h3>
+    <p><strong>Cargo:</strong> Coordinación de Cuidados</p>
+    <p><strong>Historial:</strong> Personal altamente capacitado en urgencias y atención humanizada. Disponibilidad inmediata para traslados.</p>
+  <button class="btn-submit" onclick="verHorario('Equipo de Enfermería', 'Atención las 24 Horas')">Ver Horarios</button>
+</article>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Hospital Corazón de María - Calidad Humana y Excelencia Médica</p>
+  </footer>
+
+    <script src="script.js"></script> 
+</body>
+</html>
